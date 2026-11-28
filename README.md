@@ -38,7 +38,7 @@ The demo is entirely static; GitHub Pages cannot run the Python/Ollama backend. 
 
 ## Verification
 
-Run `node --test tests/guide.test.mjs`, `node --check docs/app.mjs` and `python -m unittest discover -s tests -v`. Live model quality, browser accessibility, and clinical safety are not established by unit tests. Verify the local model and deployed demo separately before release.
+Run `node --test tests/guide.test.mjs`, `node --check docs/app.mjs` and `python -m unittest discover -s tests -v`. For browser testing, install the pinned test-only dependency with `npm install --no-save --package-lock=false playwright@1.56.1`, then `npx playwright install chromium` and `node --test tests/browser.test.mjs`. Live model quality and clinical safety are not established by these tests. Verify the local model and deployed demo separately before release.
 
 ## Official resources
 
