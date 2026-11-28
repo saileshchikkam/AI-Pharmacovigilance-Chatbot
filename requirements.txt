@@ -1,0 +1,1 @@
+# No third-party Python dependencies. Python 3.11+ and Ollama for local AI.

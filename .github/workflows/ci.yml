@@ -1,0 +1,21 @@
+name: Quality checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check docs/app.mjs
+      - run: node --test tests/guide.test.mjs
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q AI_PHARMACOVIGILENCE_CHATBOT.py
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/browser.test.mjs
